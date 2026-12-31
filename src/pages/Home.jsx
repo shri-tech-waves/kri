@@ -31,6 +31,7 @@ export default function Home({ title }) {
         </div>
       </header>
 
+      <main>
       {/* ===== INTRO SECTION ===== */}
       <section style={{ padding: "5rem 5%", maxWidth: "900px", margin: "0 auto", textAlign: "center" }}>
         <h2 style={{ fontSize: "2rem", color: "#1e293b", marginBottom: "1.5rem" }}>Welcome to Sri Nav Tech</h2>
@@ -102,7 +103,7 @@ export default function Home({ title }) {
           <div style={{ textAlign: "center", flex: "0 0 auto" }}>
             <img
               src={sachinPhoto}
-              alt="Sachin Patel"
+              alt=""
               width="180"
               height="180"
               style={{
@@ -139,10 +140,11 @@ export default function Home({ title }) {
           </div>
         </div>
       </section>
+      </main>
 
       {/* ===== FOOTER ===== */}
       <footer style={{ background: "#0f172a", color: "#94a3b8", padding: "3rem 5%", textAlign: "center" }}>
-        <h3 style={{ color: "white", marginBottom: "0.5rem", fontSize: "1.2rem" }}>Sri Nav Tech Private Limited</h3>
+        <h2 style={{ color: "white", marginBottom: "0.5rem", fontSize: "1.2rem", fontWeight: "700" }}>Sri Nav Tech Private Limited</h2>
         <p style={{ marginBottom: "1rem" }}>Corporate Headquarters & Service Operations Hub, Gujarat, India</p>
         <p style={{ fontSize: "0.9rem", fontStyle: "italic", color: "#3b82f6" }}>Delivering Innovation, Building Excellence</p>
       </footer>

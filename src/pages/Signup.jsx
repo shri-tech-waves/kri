@@ -32,7 +32,7 @@ export default function Signup({ title }) {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "5rem auto", padding: "2rem", border: "1px solid #ccc", borderRadius: "10px" }}>
+    <main style={{ maxWidth: "400px", margin: "5rem auto", padding: "2rem", border: "1px solid #ccc", borderRadius: "10px" }}>
       <PageTitle title={title} />
       <h1>Create an Account</h1>
       
@@ -74,6 +74,6 @@ export default function Signup({ title }) {
       </div>
       
       <p style={{ marginTop: "1rem" }}>Already have an account? <Link to="/login">Login here</Link></p>
-    </div>
+    </main>
   );
 }
