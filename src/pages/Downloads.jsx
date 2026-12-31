@@ -2,7 +2,7 @@ import PageTitle from "../components/PageTitle";
 
 export default function Downloads({ title }) {
   return (
-    <div style={{ maxWidth: "800px", margin: "4rem auto", padding: "2rem", fontFamily: "'Segoe UI', sans-serif" }}>
+    <main style={{ maxWidth: "800px", margin: "4rem auto", padding: "2rem", fontFamily: "'Segoe UI', sans-serif" }}>
       
       <PageTitle title={title} />
       
@@ -26,7 +26,7 @@ export default function Downloads({ title }) {
         marginBottom: "1.5rem"
       }}>
         <div>
-          <h3 style={{ fontSize: "1.2rem", color: "#1e3a8a", margin: "0 0 0.5rem 0" }}>Sri Nav Tech Services Portfolio</h3>
+          <h2 style={{ fontSize: "1.2rem", color: "#1e3a8a", margin: "0 0 0.5rem 0", fontWeight: "700" }}>Sri Nav Tech Services Portfolio</h2>
           <p style={{ margin: 0, color: "#475569", fontSize: "0.9rem" }}>A comprehensive PDF outlining our core service offerings and capabilities.</p>
         </div>
         <a 
@@ -58,7 +58,7 @@ export default function Downloads({ title }) {
         opacity: 0.7
       }}>
         <div>
-          <h3 style={{ fontSize: "1.2rem", color: "#64748b", margin: "0 0 0.5rem 0" }}>Mobile Application (Coming Soon)</h3>
+          <h2 style={{ fontSize: "1.2rem", color: "#64748b", margin: "0 0 0.5rem 0", fontWeight: "700" }}>Mobile Application (Coming Soon)</h2>
           <p style={{ margin: 0, color: "#94a3b8", fontSize: "0.9rem" }}>Our official Android application is currently in development.</p>
         </div>
         <span style={{ padding: "0.75rem 1.5rem", background: "#e2e8f0", color: "#94a3b8", borderRadius: "8px", fontWeight: "600" }}>
@@ -66,6 +66,6 @@ export default function Downloads({ title }) {
         </span>
       </div>
 
-    </div>
+    </main>
   );
 }

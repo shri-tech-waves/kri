@@ -35,7 +35,7 @@ export default function Login({ title }) {
   };
 
   return (
-    <div className="login-container">
+    <main className="login-container">
       <PageTitle title={title} />
       <div className="login-box">
         <h1>Sri Nav Tech Login</h1>
@@ -83,6 +83,6 @@ export default function Login({ title }) {
           New here? <Link to="/signup">Create an account</Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

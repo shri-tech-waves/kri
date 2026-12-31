@@ -4,6 +4,8 @@ import PageTitle from "../components/PageTitle";
 export default function Contact({ title }) { 
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("");
+  // Tracks whether the last message was a success or an error, so the text can be coloured right.
+  const [statusKind, setStatusKind] = useState("");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -11,6 +13,7 @@ export default function Contact({ title }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setStatusKind("");
     setStatus("Sending...");
 
     try {
@@ -21,19 +24,25 @@ export default function Contact({ title }) {
         body: JSON.stringify(formData),
       });
 
+      // Show the server's own message, so a repeat submission explains itself.
+      const data = await response.json().catch(() => null);
+
       if (response.ok) {
-        setStatus("Your details have been sent successfully! ✅");
+        setStatusKind("ok");
+        setStatus((data && data.message) || "Your details have been sent successfully! ✅");
         setFormData({ name: "", email: "", message: "" });
       } else {
-        setStatus("Failed to send message. ❌");
+        setStatusKind("error");
+        setStatus((data && data.message) || "Failed to send message. ❌");
       }
     } catch (error) {
+      setStatusKind("error");
       setStatus("Server is offline. ❌");
     }
   };
 
   return (
-    <div style={{ maxWidth: "600px", margin: "3rem auto", padding: "2rem", background: "#f8fafc", borderRadius: "10px" }}>
+    <main style={{ maxWidth: "600px", margin: "3rem auto", padding: "2rem", background: "#f8fafc", borderRadius: "10px" }}>
       <PageTitle title={title} /> 
       <h1>Contact Us</h1>
       <p>Have a question? Send us a message!</p>
@@ -59,9 +68,9 @@ export default function Contact({ title }) {
         </button>
       </form>
 
-      <div aria-live="polite" style={{ marginTop: "1rem", fontWeight: "bold", color: status.includes("✅") ? "green" : "red" }}>
+      <div aria-live="polite" style={{ marginTop: "1rem", fontWeight: "bold", color: statusKind === "error" ? "red" : "green" }}>
         {status}
       </div>
-    </div>
+    </main>
   );
 }

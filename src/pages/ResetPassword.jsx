@@ -33,7 +33,7 @@ export default function ResetPassword({ title }) {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "5rem auto", padding: "2rem", border: "1px solid #ccc", borderRadius: "10px" }}>
+    <main style={{ maxWidth: "400px", margin: "5rem auto", padding: "2rem", border: "1px solid #ccc", borderRadius: "10px" }}>
       <PageTitle title={title} />
       <h1>Reset Your Password</h1>
       <p>Enter your new password below.</p>
@@ -57,6 +57,6 @@ export default function ResetPassword({ title }) {
       </div>
       
       <p style={{ marginTop: "1rem" }}><Link to="/login">Back to Login</Link></p>
-    </div>
+    </main>
   );
 }

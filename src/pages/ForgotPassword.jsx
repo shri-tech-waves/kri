@@ -30,7 +30,7 @@ export default function ForgotPassword({ title }) {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "5rem auto", padding: "2rem", border: "1px solid #ccc", borderRadius: "10px" }}>
+    <main style={{ maxWidth: "400px", margin: "5rem auto", padding: "2rem", border: "1px solid #ccc", borderRadius: "10px" }}>
       <PageTitle title={title} />
       <h1>Forgot Password</h1>
       <p>Enter your registered email to receive a reset link.</p>
@@ -54,6 +54,6 @@ export default function ForgotPassword({ title }) {
       </div>
       
       <p style={{ marginTop: "1rem" }}><Link to="/login">Back to Login</Link></p>
-    </div>
+    </main>
   );
 }
