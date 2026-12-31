@@ -15,7 +15,7 @@ export default function Home({ title }) {
         padding: "8rem 5%",
         textAlign: "center"
       }}>
-        <h1 style={{ fontSize: "3rem", fontWeight: "800", marginBottom: "1rem", letterSpacing: "-1px" }}>
+        <h1 style={{ fontSize: "3rem", fontWeight: "800", marginBottom: "1rem", letterSpacing: "-1px", color: "white" }}>
           Sri Nav Tech Private Limited
         </h1>
         <p style={{ fontSize: "1.2rem", opacity: "0.9", maxWidth: "700px", margin: "0 auto 2rem auto" }}>
