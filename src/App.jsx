@@ -8,6 +8,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import "./App.css";
 import Downloads from "./pages/Downloads";
+import AdminMessages from "./pages/AdminMessages";
 function App() {
   return (
     <BrowserRouter>
@@ -30,6 +31,7 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPassword title="Forgot Password" />} />
         <Route path="/reset-password/:id" element={<ResetPassword title="Reset Password" />} />
         <Route path="/downloads" element={<Downloads title="Downloads" />} />
+        <Route path="/admin/messages" element={<AdminMessages title="Contact Messages" />} />
       </Routes>
     </BrowserRouter>
   );

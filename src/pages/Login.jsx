@@ -25,7 +25,10 @@ export default function Login({ title }) {
       if (response.ok) {
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("userName", data.userName);
-        navigate("/");
+        // The token is what proves who is asking when the messages page loads.
+        if (data.token) localStorage.setItem("sessionToken", data.token);
+        localStorage.setItem("isAdmin", data.isAdmin ? "true" : "false");
+        navigate(data.isAdmin ? "/admin/messages" : "/");
       } else {
         setStatus(data.message || "Invalid credentials! ❌");
       }
