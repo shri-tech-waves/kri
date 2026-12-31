@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageTitle from "../components/PageTitle"; 
+import { API_BASE } from "../api";
 
 export default function ForgotPassword({ title }) { 
   const [email, setEmail] = useState("");
@@ -12,7 +13,7 @@ export default function ForgotPassword({ title }) {
 
     try {
       // Updated URL for Render backend
-      const response = await fetch("https://sri-nav-tech-backend.onrender.com/api/forgot-password", {
+      const response = await fetch(`${API_BASE}/api/forgot-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),

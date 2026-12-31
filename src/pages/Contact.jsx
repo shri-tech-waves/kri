@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PageTitle from "../components/PageTitle"; 
+import { API_BASE } from "../api";
 
 export default function Contact({ title }) { 
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -18,7 +19,7 @@ export default function Contact({ title }) {
 
     try {
       // Updated URL for Render backend
-      const response = await fetch("https://sri-nav-tech-backend.onrender.com/api/contact", {
+      const response = await fetch(`${API_BASE}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
