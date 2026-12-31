@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import { API_BASE } from "../api";
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -11,7 +12,7 @@ export default function Navbar() {
     const token = localStorage.getItem("sessionToken");
     if (token) {
       try {
-        await fetch("https://sri-nav-tech-backend.onrender.com/api/logout", {
+        await fetch(`${API_BASE}/api/logout`, {
           method: "POST",
           headers: { Authorization: `Bearer ${token}` },
         });

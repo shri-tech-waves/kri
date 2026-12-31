@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PageTitle from "../components/PageTitle";
-
-const API = "https://sri-nav-tech-backend.onrender.com";
+import { API_BASE } from "../api";
 
 // Reads the token kept at sign-in. Without one there is nothing to show.
 function savedToken() {
@@ -31,7 +30,7 @@ export default function AdminMessages({ title }) {
     setState("loading");
     setErrorText("");
     try {
-      const response = await fetch(`${API}/api/admin/contacts`, {
+      const response = await fetch(`${API_BASE}/api/admin/contacts`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

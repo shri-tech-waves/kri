@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import PageTitle from "../components/PageTitle"; 
 import "./Login.css";
+import { API_BASE } from "../api";
 
 export default function Login({ title }) { 
   const [email, setEmail] = useState("");
@@ -15,7 +16,7 @@ export default function Login({ title }) {
 
     try {
       // Updated URL for Render backend
-      const response = await fetch("https://sri-nav-tech-backend.onrender.com/api/login", {
+      const response = await fetch(`${API_BASE}/api/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import PageTitle from "../components/PageTitle"; 
+import { API_BASE } from "../api";
 
 export default function Signup({ title }) { 
   const [formData, setFormData] = useState({ name: "", email: "", password: "" });
@@ -13,7 +14,7 @@ export default function Signup({ title }) {
 
     try {
       // Updated URL for Render backend
-      const response = await fetch("https://sri-nav-tech-backend.onrender.com/api/signup", {
+      const response = await fetch(`${API_BASE}/api/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
