@@ -3,11 +3,26 @@ import { Link, useNavigate } from "react-router-dom";
 export default function Navbar() {
   const navigate = useNavigate();
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const isAdmin = localStorage.getItem("isAdmin") === "true";
   const userName = localStorage.getItem("userName") || "User";
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    // Tell the server to forget this sign-in, so the token stops working.
+    const token = localStorage.getItem("sessionToken");
+    if (token) {
+      try {
+        await fetch("https://sri-nav-tech-backend.onrender.com/api/logout", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      } catch (error) {
+        // The browser is clearing the token either way.
+      }
+    }
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("userName");
+    localStorage.removeItem("sessionToken");
+    localStorage.removeItem("isAdmin");
     navigate("/login");
   };
 
@@ -40,7 +55,10 @@ export default function Navbar() {
       <div style={{ display: "flex", gap: "2rem", alignItems: "center", fontWeight: "500", fontSize: "0.95rem" }}>
         <Link to="/" style={{ color: "#475569", textDecoration: "none" }}>Home</Link>
         <Link to="/contact" style={{ color: "#475569", textDecoration: "none" }}>Contact Us</Link>
-<Link to="/downloads" style={{ color: "#475569", textDecoration: "none" }}>Downloads</Link>        
+<Link to="/downloads" style={{ color: "#475569", textDecoration: "none" }}>Downloads</Link>
+        {isLoggedIn && isAdmin && (
+          <Link to="/admin/messages" style={{ color: "#475569", textDecoration: "none" }}>Messages</Link>
+        )}
         {isLoggedIn ? (
           <button 
             onClick={handleLogout}
