@@ -1,4 +1,6 @@
 import PageTitle from "../components/PageTitle";
+// Sachin's photo, stored with the site so it loads with the page.
+import sachinPhoto from "../assets/sachin-patel.jpg";
 import "./Home.css"; // Keep this for the background
 
 export default function Home({ title }) {
@@ -76,6 +78,65 @@ export default function Home({ title }) {
             <p style={{ color: "#64748b", fontSize: "0.95rem", lineHeight: "1.6" }}>High-precision CAD modeling, mechanical design, structural analysis, and ergonomic usability engineering.</p>
           </div>
 
+        </div>
+      </section>
+
+      {/* ===== PROJECTS SECTION ===== */}
+      <section id="projects" style={{ padding: "5rem 5%", background: "#ffffff" }}>
+        <h2 style={{ fontSize: "2.5rem", color: "#1e293b", textAlign: "center", marginBottom: "1rem" }}>Projects</h2>
+        <p style={{ textAlign: "center", color: "#475569", fontSize: "1.1rem", marginBottom: "3rem" }}>
+          A few things I have built outside of client work.
+        </p>
+
+        <div style={{
+          maxWidth: "1000px",
+          margin: "0 auto",
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "2.5rem",
+          alignItems: "center",
+          justifyContent: "center"
+        }}>
+
+          {/* Photo, name and role */}
+          <div style={{ textAlign: "center", flex: "0 0 auto" }}>
+            <img
+              src={sachinPhoto}
+              alt="Sachin Patel"
+              width="180"
+              height="180"
+              style={{
+                width: "180px",
+                height: "180px",
+                maxWidth: "60vw",
+                maxHeight: "60vw",
+                borderRadius: "50%",
+                objectFit: "cover",
+                boxShadow: "0 8px 20px rgba(30,58,138,0.15)"
+              }}
+            />
+            <p style={{ margin: "1rem 0 0", fontSize: "1.15rem", fontWeight: "700", color: "#1e293b" }}>Sachin Patel</p>
+            <p style={{ margin: "0.15rem 0 0", color: "#64748b" }}>Founder</p>
+          </div>
+
+          {/* BrailleBridge card */}
+          <div style={{
+            flex: "1 1 320px",
+            minWidth: "260px",
+            background: "#f8fafc",
+            padding: "2rem",
+            borderRadius: "12px",
+            boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
+            borderTop: "4px solid #2563eb"
+          }}>
+            <h3 style={{ fontSize: "1.4rem", color: "#1e293b", marginBottom: "0.75rem" }}>BrailleBridge</h3>
+            <p style={{ color: "#475569", lineHeight: "1.7", marginBottom: "0.75rem" }}>
+              An Android app I built that helps blind and low-vision people read and write using a braille display.
+            </p>
+            <p style={{ color: "#64748b", fontSize: "0.95rem", margin: 0 }}>
+              Currently in development, version 0.15, built for the Orbit Reader 20.
+            </p>
+          </div>
         </div>
       </section>
 
