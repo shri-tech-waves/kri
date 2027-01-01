@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import PageTitle from "../components/PageTitle"; 
+import "./Login.css";
 import { API_BASE } from "../api";
 
 export default function ResetPassword({ title }) { 
@@ -34,30 +35,40 @@ export default function ResetPassword({ title }) {
   };
 
   return (
-    <main style={{ maxWidth: "400px", margin: "5rem auto", padding: "2rem", border: "1px solid #ccc", borderRadius: "10px" }}>
+    <main className="login-container">
       <PageTitle title={title} />
-      <h1>Reset Your Password</h1>
-      <p>Enter your new password below.</p>
-      
-      <form onSubmit={handleReset} aria-busy={status === "Updating password..."} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        <div className="input-group">
-          <label htmlFor="newPassword">New Password</label>
-          <input 
-            id="newPassword" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required 
-            placeholder="Enter new password" style={{ width: "100%", padding: "0.75rem", borderRadius: "5px", border: "1px solid #ccc" }} 
-          />
-        </div>
-        
-        <button type="submit" style={{ padding: "0.75rem", background: "#1e3a8a", color: "white", border: "none", borderRadius: "5px", cursor: "pointer", fontWeight: "bold" }}>
-          Update Password
-        </button>
-      </form>
+      <div className="login-box">
+        <h1>Reset Your Password</h1>
+        <p>Enter your new password below.</p>
 
-      <div aria-live="polite" style={{ marginTop: "1rem", color: status.includes("✅") ? "green" : "red", fontWeight: "bold" }}>
-        {status}
+        <form onSubmit={handleReset} aria-busy={status === "Updating password..."}>
+          <div className="input-group">
+            <label htmlFor="newPassword">New Password</label>
+            <input 
+              id="newPassword" 
+              type="password" 
+              value={password} 
+              onChange={(e) => setPassword(e.target.value)} 
+              required 
+              placeholder="Enter new password" 
+            />
+          </div>
+
+          <button type="submit" className="login-btn">
+            Update Password
+          </button>
+        </form>
+
+        <div aria-live="polite" style={{ marginTop: "1rem", fontWeight: "bold", color: status.includes("✅") ? "#15803d" : "#ef4444" }}>
+          {status}
+        </div>
+
+        <p style={{ marginTop: "1rem", marginBottom: 0 }}>
+          <Link to="/login" style={{ color: "#1e3a8a", fontSize: "0.9rem", textDecoration: "underline" }}>
+            Back to Login
+          </Link>
+        </p>
       </div>
-      
-      <p style={{ marginTop: "1rem" }}><Link to="/login">Back to Login</Link></p>
     </main>
   );
 }
