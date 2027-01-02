@@ -31,14 +31,14 @@ export default function Downloads({ title }) {
           <div className="download-text">
             <h2>BrailleBridge</h2>
             <p>Our Android app for blind and low-vision users, built for the Orbit Reader 20.</p>
-            <p className="download-meta">Version 0.15.5 &middot; 16.4 MB (17,179,027 bytes)</p>
+            <p className="download-meta">Version 0.15.6 &middot; 17.2 MB (17,195,871 bytes)</p>
           </div>
           <div className="download-actions">
             <a
-              href="https://github.com/shri-tech-waves/kri/releases/download/v0.15.5/BrailleBridge-0.15.5.apk"
+              href="https://github.com/Sachin-patel-4/BrailleBridge/releases/download/v0.15.6/BrailleBridge-0.15.6.apk"
               className="btn btn-primary"
             >
-              Download BrailleBridge 0.15.5 (APK)
+              Download BrailleBridge 0.15.6 (APK)
             </a>
           </div>
         </div>
