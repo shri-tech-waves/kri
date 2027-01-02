@@ -21,11 +21,11 @@ export default function Home({ title }) {
         <p style={{ fontSize: "1.2rem", opacity: "0.9", maxWidth: "700px", margin: "0 auto 2rem auto" }}>
           Multi-disciplinary technology and engineering solutions provider. We accelerate digital transformation and optimize corporate infrastructure.
         </p>
-        <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
-          <a href="#services" style={{ padding: "0.8rem 2rem", background: "white", color: "#1e3a8a", textDecoration: "none", borderRadius: "8px", fontWeight: "bold", fontSize: "1.1rem" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
+          <a href="#services" style={{ padding: "0.8rem 2rem", background: "white", color: "#1e3a8a", textDecoration: "none", borderRadius: "8px", fontWeight: "bold", fontSize: "1.1rem", whiteSpace: "nowrap" }}>
             Explore Services
           </a>
-          <a href="/contact" style={{ padding: "0.8rem 2rem", background: "transparent", border: "2px solid white", color: "white", textDecoration: "none", borderRadius: "8px", fontWeight: "bold", fontSize: "1.1rem" }}>
+          <a href="/contact" style={{ padding: "0.8rem 2rem", background: "transparent", border: "2px solid white", color: "white", textDecoration: "none", borderRadius: "8px", fontWeight: "bold", fontSize: "1.1rem", whiteSpace: "nowrap" }}>
             Contact Us
           </a>
         </div>
@@ -33,7 +33,8 @@ export default function Home({ title }) {
 
       <main>
       {/* ===== INTRO SECTION ===== */}
-      <section style={{ padding: "5rem 5%", maxWidth: "900px", margin: "0 auto", textAlign: "center" }}>
+      <section style={{ padding: "5rem 5%", background: "#ffffff", textAlign: "center" }}>
+        <div style={{ maxWidth: "900px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "2rem", color: "#1e293b", marginBottom: "1.5rem" }}>Welcome to Sri Nav Tech</h2>
         <p style={{ fontSize: "1.1rem", color: "#475569", lineHeight: "1.8", marginBottom: "1rem" }}>
           Established in Gujarat, India, we offer an expansive suite of high-performance capabilities designed to engineer precise functional products.
@@ -41,6 +42,7 @@ export default function Home({ title }) {
         <p style={{ fontSize: "1.1rem", color: "#475569", lineHeight: "1.8" }}>
           Our expert teams bring together robust software frameworks, exhaustive quality assurance metrics, and structural engineering expertise to drive measurable value for your enterprise.
         </p>
+        </div>
       </section>
 
       {/* ===== SERVICES SECTION ===== */}
