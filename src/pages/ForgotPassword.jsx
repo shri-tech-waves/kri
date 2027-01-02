@@ -32,14 +32,14 @@ export default function ForgotPassword({ title }) {
   };
 
   return (
-    <main className="login-container">
+    <main className="auth-page">
       <PageTitle title={title} />
-      <div className="login-box">
+      <div className="auth-card">
         <h1>Forgot Password</h1>
-        <p>Enter your registered email to receive a reset link.</p>
+        <p className="auth-sub">Enter your registered email to receive a reset link.</p>
 
         <form onSubmit={handleReset}>
-          <div className="input-group">
+          <div className="field">
             <label htmlFor="resetEmail">Email</label>
             <input 
               id="resetEmail" 
@@ -51,19 +51,20 @@ export default function ForgotPassword({ title }) {
             />
           </div>
 
-          <button type="submit" className="login-btn">
+          <button type="submit" className="btn btn-primary btn-block">
             Send Reset Link
           </button>
         </form>
 
-        <div aria-live="polite" style={{ marginTop: "1rem", fontWeight: "bold", color: status.includes("✅") ? "#15803d" : "#ef4444" }}>
+        <div
+          aria-live="polite"
+          className={status ? (status.includes("✅") ? "status status-ok" : "status status-error") : "status"}
+        >
           {status}
         </div>
 
-        <p style={{ marginTop: "1rem", marginBottom: 0 }}>
-          <Link to="/login" style={{ color: "#1e3a8a", fontSize: "0.9rem", textDecoration: "underline" }}>
-            Back to Login
-          </Link>
+        <p className="auth-alt">
+          <Link to="/login">Back to Login</Link>
         </p>
       </div>
     </main>

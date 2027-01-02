@@ -69,58 +69,43 @@ export default function AdminMessages({ title }) {
       : `${messages.length} messages.`;
 
   return (
-    <main style={{ maxWidth: "760px", margin: "4rem auto", padding: "0 1.5rem", fontFamily: "'Segoe UI', sans-serif" }}>
+    <main className="page">
       <PageTitle title={title} />
 
-      <h1 style={{ fontSize: "2.2rem", color: "#1e293b", marginBottom: "0.5rem" }}>Contact Messages</h1>
-      <p style={{ color: "#64748b", marginBottom: "1rem" }}>
-        Messages sent from the Contact page, newest first.
-      </p>
+      <h1>Contact Messages</h1>
+      <p className="page-lede">Messages sent from the Contact page, newest first.</p>
 
-      <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "2rem" }}>
-        <button
-          type="button"
-          onClick={load}
-          style={{ padding: "0.6rem 1.2rem", background: "#2563eb", color: "white", border: "none", borderRadius: "6px", fontWeight: "600", cursor: "pointer" }}
-        >
+      <div className="messages-toolbar">
+        <button type="button" onClick={load} className="btn btn-primary">
           Refresh messages
         </button>
-        <p aria-live="polite" style={{ margin: 0, fontWeight: "600", color: "#1e293b" }}>
+        <p aria-live="polite" className="messages-count">
           {state === "loading" ? "Loading messages…" : state === "ready" ? countLine : ""}
         </p>
       </div>
 
       {state === "error" && (
-        <p role="alert" style={{ color: "#b91c1c", fontWeight: "600" }}>
+        <p role="alert" className="status status-error">
           {errorText}
         </p>
       )}
 
       {state === "ready" && messages.length === 0 && (
-        <p style={{ color: "#475569" }}>
+        <p className="page-lede">
           There are no messages yet. When someone sends a message from the Contact page, it will appear here.
         </p>
       )}
 
       {state === "ready" && messages.length > 0 && (
-        <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+        <ul className="message-list">
           {messages.map((item) => (
-            <li
-              key={item.id}
-              style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "1.25rem 1.5rem", marginBottom: "1rem" }}
-            >
-              <h2 style={{ fontSize: "1.15rem", color: "#1e293b", margin: "0 0 0.25rem" }}>
-                {item.name || "No name given"}
-              </h2>
-              <p style={{ margin: "0 0 0.75rem" }}>
-                <a href={`mailto:${item.email}`} style={{ color: "#1e3a8a" }}>
-                  {item.email || "No email given"}
-                </a>
+            <li key={item.id} className="card message-card">
+              <h2 className="message-name">{item.name || "No name given"}</h2>
+              <p className="message-email">
+                <a href={`mailto:${item.email}`}>{item.email || "No email given"}</a>
               </p>
-              <p style={{ margin: "0 0 0.75rem", color: "#334155", whiteSpace: "pre-wrap", lineHeight: 1.6 }}>
-                {item.message}
-              </p>
-              <p style={{ margin: 0, color: "#64748b", fontSize: "0.9rem" }}>
+              <p className="message-body">{item.message}</p>
+              <p className="message-date">
                 <time dateTime={item.date}>{readableDate(item.date)}</time>
               </p>
             </li>

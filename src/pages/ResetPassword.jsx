@@ -35,14 +35,14 @@ export default function ResetPassword({ title }) {
   };
 
   return (
-    <main className="login-container">
+    <main className="auth-page">
       <PageTitle title={title} />
-      <div className="login-box">
+      <div className="auth-card">
         <h1>Reset Your Password</h1>
-        <p>Enter your new password below.</p>
+        <p className="auth-sub">Enter your new password below.</p>
 
         <form onSubmit={handleReset} aria-busy={status === "Updating password..."}>
-          <div className="input-group">
+          <div className="field">
             <label htmlFor="newPassword">New Password</label>
             <input 
               id="newPassword" 
@@ -54,19 +54,20 @@ export default function ResetPassword({ title }) {
             />
           </div>
 
-          <button type="submit" className="login-btn">
+          <button type="submit" className="btn btn-primary btn-block">
             Update Password
           </button>
         </form>
 
-        <div aria-live="polite" style={{ marginTop: "1rem", fontWeight: "bold", color: status.includes("✅") ? "#15803d" : "#ef4444" }}>
+        <div
+          aria-live="polite"
+          className={status ? (status.includes("✅") ? "status status-ok" : "status status-error") : "status"}
+        >
           {status}
         </div>
 
-        <p style={{ marginTop: "1rem", marginBottom: 0 }}>
-          <Link to="/login" style={{ color: "#1e3a8a", fontSize: "0.9rem", textDecoration: "underline" }}>
-            Back to Login
-          </Link>
+        <p className="auth-alt">
+          <Link to="/login">Back to Login</Link>
         </p>
       </div>
     </main>

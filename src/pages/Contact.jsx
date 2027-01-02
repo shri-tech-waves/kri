@@ -43,34 +43,36 @@ export default function Contact({ title }) {
   };
 
   return (
-    <main style={{ maxWidth: "600px", margin: "3rem auto", padding: "2rem", background: "#f8fafc", borderRadius: "10px" }}>
+    <main className="page">
       <PageTitle title={title} /> 
       <h1>Contact Us</h1>
-      <p>Have a question? Send us a message!</p>
+      <p className="page-lede">Have a question? Send us a message!</p>
 
-      <form onSubmit={handleSubmit} aria-busy={status === "Sending..."} style={{ display: "flex", flexDirection: "column", gap: "1rem", marginTop: "1.5rem" }}>
-        <div>
-          <label htmlFor="contactName" style={{ display: "block", marginBottom: "0.25rem" }}>Your Name</label>
-          <input id="contactName" type="text" name="name" placeholder="Enter your name" required value={formData.name} onChange={handleChange} style={{ width: "100%", padding: "0.75rem", borderRadius: "5px", border: "1px solid #ccc" }} />
-        </div>
+      <div className="card">
+        <form onSubmit={handleSubmit} aria-busy={status === "Sending..."}>
+          <div className="field">
+            <label htmlFor="contactName">Your Name</label>
+            <input id="contactName" type="text" name="name" placeholder="Enter your name" required value={formData.name} onChange={handleChange} />
+          </div>
 
-        <div>
-          <label htmlFor="contactEmail" style={{ display: "block", marginBottom: "0.25rem" }}>Your Email</label>
-          <input id="contactEmail" type="email" name="email" placeholder="Enter your email" required value={formData.email} onChange={handleChange} style={{ width: "100%", padding: "0.75rem", borderRadius: "5px", border: "1px solid #ccc" }} />
-        </div>
+          <div className="field">
+            <label htmlFor="contactEmail">Your Email</label>
+            <input id="contactEmail" type="email" name="email" placeholder="Enter your email" required value={formData.email} onChange={handleChange} />
+          </div>
 
-        <div>
-          <label htmlFor="contactMessage" style={{ display: "block", marginBottom: "0.25rem" }}>Your Message</label>
-          <textarea id="contactMessage" name="message" placeholder="Type your message here" required rows="5" value={formData.message} onChange={handleChange} style={{ width: "100%", padding: "0.75rem", borderRadius: "5px", border: "1px solid #ccc" }}></textarea>
-        </div>
-        
-        <button type="submit" style={{ padding: "0.75rem", background: "#1e3a8a", color: "white", border: "none", borderRadius: "5px", cursor: "pointer", fontWeight: "bold" }}>
-          Send Message
-        </button>
-      </form>
+          <div className="field">
+            <label htmlFor="contactMessage">Your Message</label>
+            <textarea id="contactMessage" name="message" placeholder="Type your message here" required rows="5" value={formData.message} onChange={handleChange}></textarea>
+          </div>
+          
+          <button type="submit" className="btn btn-primary btn-block">
+            Send Message
+          </button>
+        </form>
 
-      <div aria-live="polite" style={{ marginTop: "1rem", fontWeight: "bold", color: statusKind === "error" ? "red" : "green" }}>
-        {status}
+        <p aria-live="polite" className={statusKind === "error" ? "status status-error" : statusKind === "ok" ? "status status-ok" : "status"}>
+          {status}
+        </p>
       </div>
     </main>
   );

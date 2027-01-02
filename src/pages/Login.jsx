@@ -39,14 +39,14 @@ export default function Login({ title }) {
   };
 
   return (
-    <main className="login-container">
+    <main className="auth-page">
       <PageTitle title={title} />
-      <div className="login-box">
+      <div className="auth-card">
         <h1>Sri Nav Tech Login</h1>
-        <p>Admin Login</p>
+        <p className="auth-sub">Admin Login</p>
 
         <form onSubmit={handleLogin} aria-busy={status === "Logging in..."}>
-          <div className="input-group">
+          <div className="field">
             <label htmlFor="loginEmail">Email</label>
             <input 
               id="loginEmail" 
@@ -58,7 +58,7 @@ export default function Login({ title }) {
             />
           </div>
           
-          <div className="input-group">
+          <div className="field">
             <label htmlFor="loginPassword">Password</label>
             <input 
               id="loginPassword" 
@@ -70,20 +70,20 @@ export default function Login({ title }) {
             />
           </div>
           
-          <div style={{ textAlign: "right", marginBottom: "1rem" }}>
-            <Link to="/forgot-password" style={{ fontSize: "0.85rem", color: "#1e3a8a", textDecoration: "underline" }}>
+          <div className="form-row">
+            <Link to="/forgot-password">
               Forgot Password?
             </Link>
           </div>
           
-          <button type="submit" className="login-btn">Login</button>
+          <button type="submit" className="btn btn-primary btn-block">Login</button>
         </form>
 
-        <div aria-live="polite" style={{ marginTop: "1rem", color: "red", fontWeight: "bold" }}>
+        <div aria-live="polite" className={status ? "status status-error" : "status"}>
           {status}
         </div>
         
-        <p style={{ marginTop: "1rem" }}>
+        <p className="auth-alt">
           New here? <Link to="/signup">Create an account</Link>
         </p>
       </div>
